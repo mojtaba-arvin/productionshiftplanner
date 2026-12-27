@@ -1,18 +1,25 @@
-# GitHub Repository Bootstrap
+# Production Shift Planner
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+**Dynamic production scheduling for changing orders, resource availability, materials, priorities, and shop-floor conditions.**
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+Production Shift Planner is a product concept for manufacturing teams that need to create and revise finite-capacity schedules as operating conditions change. It aims to help planners understand feasible alternatives, constraints, bottlenecks, delivery risk, and the consequences of replanning—while keeping approval with authorized people.
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+This repository contains product documentation and a reusable repository-operating baseline. The baseline's agent skills, GitHub workflows, and governance documents are repository maintenance capabilities, not Production Shift Planner product features. The product concept is not represented as a production-ready application, validated optimization engine, customer deployment, or measured operational result.
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+## Product documentation
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+- [Product brief](docs/product-brief.md)
+- [Capability scope](docs/capability-scope.md)
+- [Competitor and alternative landscape](docs/competitor-landscape.md)
+- [Naming and positioning](docs/naming-and-positioning.md)
+- [Product discovery questions](docs/product-discovery.md)
+- [Project positioning and repository metadata](docs/project-positioning.md)
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+The initial manufacturing segment remains to be validated. Missing, stale, estimated, or conflicting planning inputs must be visible. Human approval and operational authority remain with the manufacturer.
+
+## Repository operating baseline
+
+The following sections describe repository-level engineering and agent-operability conventions inherited from the reusable baseline. They are maintained to keep this repository governable and are not part of the production-scheduling product scope. See the [Agent Skills catalog](.agents/skills/README.md), [Gateway operation routing](docs/gateway-operation-routing.md), and [Pending Work recovery contract](docs/architecture/pending-work-recovery.md).
 
 ## Why this exists
 
@@ -47,18 +54,11 @@ This makes recovery independent of an individual agent's memory. A replacement a
 
 ## Product scope
 
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
+Production Shift Planner is a proposed dynamic production scheduling decision-support concept. Its product scope covers finite-capacity planning context, orders and operations, resource availability, material readiness, disruption-driven replanning, scenario comparison, explainable trade-offs, and human approval. The product-specific scope and evidence boundaries are documented in the [product brief](docs/product-brief.md) and [capability scope](docs/capability-scope.md).
 
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
+It is not an ERP/MES replacement, autonomous machine-control system, universal APS suite, or guarantee of optimal schedules. No production deployment, measured savings, validated optimization performance, or integrations are claimed.
 
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
-
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
+The repository-operating capabilities described below remain independent maintenance infrastructure; they are not advertised as product functionality.
 
 ## Create a new repository
 
